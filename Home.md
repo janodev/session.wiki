@@ -2,7 +2,7 @@
 
 A network client interacts with the world to send and receive information. Then it process that information and outputs a result. We are interested in testing that “processing information” part, so we are going to replace the rest with test objects.
 
-![networking](https://github.com/j4n0/networking/raw/master/wiki/networking1.png)
+![networking](https://github.com/j4n0/session/raw/master/wiki/networking1.png)
 
 Things to test here:
 - Resource → URLRequest
@@ -31,7 +31,7 @@ task.resume()
 RunLoop.current.run(mode: RunLoop.Mode.default, before: NSDate(timeIntervalSinceNow: 1) as Date)
 ```
 
-![networking2](https://github.com/j4n0/networking/raw/master/wiki/networking2.png)
+![networking2](https://github.com/j4n0/session/raw/master/wiki/networking2.png)
 
 The objects that provide I/O are URLSession and URLSessionDataTask. Let’s write protocols to replace them:
 
@@ -63,4 +63,4 @@ extension URLSession: Session {
 
 Now our client depends on protocols, not on the original objects:
 
-![networking3](https://github.com/j4n0/networking/raw/master/wiki/networking3.png)
+![networking3](https://github.com/j4n0/session/raw/master/wiki/networking3.png)
