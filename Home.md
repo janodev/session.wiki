@@ -64,3 +64,34 @@ extension URLSession: Session {
 Now our client depends on protocols, not on the original objects:
 
 ![networking3](https://github.com/j4n0/session/raw/master/wiki/networking3.png)
+
+## Usage example
+
+If you implement an API, you probably group the network calls in a network client
+that uses `URLSession.shared`. But for unit tests, you need the network to have deterministic conditions, 
+so you have to replace that shared session with one that stubs hardcoded results.
+
+To switch the session for that client you need to inject the session through a init parameter. Something like this:
+```swift
+let client = WeatherClient(session: URLSession.shared)
+client.weather(city: "London") { result in /* ... */ }
+```
+Now you are able to replace the session with a stubbed one in your unit tests:
+```swift
+let url = URL(string: "https://example.com")! 
+let data = "{ ... a json response ... }".data(using: .utf8)
+let sessionStub = JSONSessionStub(url: url, data: data)
+
+let client = WeatherClient(session: sessionStub)
+```
+
+The example above uses JSONSessionStub to stub a JSON response. To stub something else
+use the SessionStub superclass with the parameters data, response, and error that you prefer:
+```swift
+let data: Data? = nil
+let response: URLResponse? = nil
+let error: Error? = nil
+let sessionStub = SessionStub(data: data, response: response, error: error)
+
+let client = WeatherClient(session: sessionStub)
+```
