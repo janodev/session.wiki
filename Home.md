@@ -95,3 +95,15 @@ let sessionStub = SessionStub(data: data, response: response, error: error)
 
 let client = WeatherClient(session: sessionStub)
 ```
+
+## What is a *stub* anyway?
+
+A **stub** is an object without logic that simply returns fixed values. 
+
+A stub is one kind of test double. A **test double** is an object that stands for a real object in a test. The name comes from the term stunt double used in cinema. There are five kinds:
+
+- **Mock**: an object with expectations on how it should be called. The test fails if it is not called that way. Mocks say "I expect you to call foo() with bar, and if you don't there's an error"
+- **Spy**: an object that records the calls received and asserts those calls.
+- **Dummy**: an object that fills a space but doesn't actually do anything.
+- **Stub**: an object without logic that simply returns fixed values.
+- **Fake**: an object with a simple implementation. It behaves like a real object but it is not suitable for production. For example, an in-memory database in place of a real one.
